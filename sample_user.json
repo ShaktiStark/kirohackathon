@@ -1,0 +1,7 @@
+{
+  "name": "Sarah Connor",
+  "age": 35,
+  "email": "sarah.connor@resistance.com",
+  "is_active": true,
+  "role": "Leader"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "JSON Validator Hook",
+  "description": "Automatically validates JSON files against their corresponding specification files when saved",
+  "trigger": {
+    "type": "file_save",
+    "filePattern": "*.json"
+  },
+  "action": {
+    "type": "agent_execution",
+    "prompt": "Validate the saved JSON file against its corresponding specification file using the json_validator.py tool. Look for a .spec file with the same name as the JSON file (e.g., user_data.json should have user_data.spec). If no spec file exists, create a sample one. Report validation results clearly.",
+    "context": [
+      "#File",
+      "json_validator.py"
+    ]
+  },
+  "settings": {
+    "autoApprove": false,
+    "showNotification": true
+  }
+}

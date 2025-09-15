@@ -1,0 +1,21 @@
+{
+  "name": "Manual JSON Validator",
+  "description": "Manually validate all JSON files in the workspace against their spec files",
+  "trigger": {
+    "type": "manual",
+    "buttonText": "🔍 Validate All JSON Files"
+  },
+  "action": {
+    "type": "agent_execution",
+    "prompt": "Find all JSON files in the current workspace and validate each one against its corresponding .spec file using the json_validator.py tool. For each JSON file found, look for a matching .spec file (same name, different extension). Report a comprehensive summary of all validation results, including which files passed, which failed, and which are missing spec files.",
+    "context": [
+      "#Codebase",
+      "json_validator.py",
+      "hook_validator.py"
+    ]
+  },
+  "settings": {
+    "autoApprove": false,
+    "showNotification": true
+  }
+}

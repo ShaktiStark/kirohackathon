@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Validator - Code with Kiro Hackathon</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-check-circle"></i> JSON Validator</h1>
+                <p>Validate JSON data against natural language specifications</p>
+                <div class="hackathon-badge">
+                    <i class="fas fa-code"></i> Code with Kiro Hackathon
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Examples Section -->
+            <section class="examples-section">
+                <h2><i class="fas fa-lightbulb"></i> Quick Examples</h2>
+                <div class="examples-grid">
+                    <button class="example-btn" onclick="loadExample('userProfile')">
+                        <i class="fas fa-user"></i>
+                        <span>User Profile</span>
+                    </button>
+                    <button class="example-btn" onclick="loadExample('product')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Product Data</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-grid">
+                    <!-- JSON Input -->
+                    <div class="input-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-file-code"></i> JSON Data</h3>
+                            <div class="panel-actions">
+                                <button class="btn-secondary" onclick="clearJson()">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                                <label class="btn-secondary file-upload-btn">
+                                    <i class="fas fa-upload"></i> Upload File
+                                    <input type="file" id="jsonFileInput" accept=".json" style="display: none;">
+                                </label>
+                            </div>
+                        </div>
+                        <textarea id="jsonInput" placeholder='Enter your JSON data here...
+
+Example:
+{
+  "name": "John Doe",
+  "age": 25,
+  "email": "john@example.com"
+}'></textarea>
+                    </div>
+
+                    <!-- Spec Input -->
+                    <div class="input-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-list-check"></i> Validation Rules</h3>
+                            <button class="btn-secondary" onclick="clearSpec()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                        <textarea id="specInput" placeholder='Write your validation rules in natural language...
+
+Example:
+The data must have a field "name" which is a string.
+The field "age" must be a number between 18 and 65.
+The "email" field should be a valid email address.'></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Validate Button -->
+            <section class="validate-section">
+                <button id="validateBtn" class="btn-primary" onclick="validateData()">
+                    <i class="fas fa-play"></i>
+                    <span>Validate JSON</span>
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div id="resultsContent"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ for the Code with Kiro Hackathon | 
+               <a href="https://github.com" target="_blank">
+                   <i class="fab fa-github"></i> View Source
+               </a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
